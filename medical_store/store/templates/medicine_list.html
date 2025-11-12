@@ -1,0 +1,19 @@
+<h2>Your Medicines</h2>
+
+<form method="get">
+  <input type="text" name="q" placeholder="Search medicine" value="{{ request.GET.q }}">
+  <button type="submit">Search</button>
+</form>
+
+{% for medicine in medicines %}
+  <p>
+    {{ medicine.name }} - Stock: {{ medicine.stock }} - Added: {{ medicine.added_date }}
+    <a href="{% url 'edit_medicine' medicine.id %}">Edit</a> |
+    <a href="{% url 'delete_medicine' medicine.id %}">Delete</a>
+  </p>
+{% empty %}
+  <p>No medicines added yet.</p>
+{% endfor %}
+
+<a href="{% url 'add_medicine' %}">Add New</a> |
+<a href="{% url 'logout' %}">Logout</a>
